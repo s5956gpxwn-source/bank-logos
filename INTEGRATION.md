@@ -9,13 +9,13 @@ the iOS 17 SDK in both Swift 5 and Swift 6 mode.
 
 | Repo | Manifest | Content |
 | --- | --- | --- |
-| [`s5956gpxwn-source/bank-logos`](https://github.com/s5956gpxwn-source/bank-logos) | `banks.json` | 26 banks and wallets (live, latest tag `v3`) |
+| [`s5956gpxwn-source/bank-logos`](https://github.com/s5956gpxwn-source/bank-logos) | `banks.json` | 26 banks and wallets (live, latest tag `v4`) |
 | `s5956gpxwn-source/store-logos` | `stores.json` | stores (same layout, not created yet) |
 
 Live URLs, for example:
 
 - Manifest: `https://cdn.jsdelivr.net/gh/s5956gpxwn-source/bank-logos@main/banks.json`
-- Image: `https://cdn.jsdelivr.net/gh/s5956gpxwn-source/bank-logos@v3/dark/png/alrajhi.png`
+- Image: `https://cdn.jsdelivr.net/gh/s5956gpxwn-source/bank-logos@v4/dark/png/alrajhi.png`
 
 Both repos use the same layout, so the same code serves both:
 
