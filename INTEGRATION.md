@@ -96,6 +96,11 @@ Optionally ask jsDelivr to refresh the manifest sooner:
 the CDN refreshes within 12 h anyway. Purging never applies to tag URLs, and tag URLs never
 need it.
 
+Purge only after the new tag's files answer `200`. Right after a push, jsDelivr can return a
+short-lived 404 for a file in the new tag while it indexes the tag (seen with `v4`; it cleared
+within about 20 seconds). jsDelivr sends 404s with `no-store`, so devices never cache them and
+simply retry later, but it's cleaner to check one file per folder before purging.
+
 ## 3. App implementation (see `ios/RemoteLogos.swift`)
 
 - `LogoSource`: one value per repo (`.banks`, `.stores`). It builds the manifest and image URLs.
