@@ -1,7 +1,7 @@
 {
-  "version": 2,
-  "updated": "2026-11-20",
-  "count": 25,
+  "version": 3,
+  "updated": "2026-12-07",
+  "count": 26,
   "paths": {
     "light_png": "light/png/{id}.png",
     "dark_png": "dark/png/{id}.png",
@@ -207,6 +207,20 @@
       ],
       "source": "redrawn",
       "note": "مربع بتدرج من #01BAFE إلى #CAA7FF والباب أبيض، حسب الشعار المعتمد، والإطار من ملف الإنماء الأصلي. في الدارك الباب مفرغ"
+    },
+    {
+      "id": "iz",
+      "name": "عز",
+      "color": "#001E5A",
+      "color_dark": "#FFFFFF",
+      "secondary_color": "#FF6E00",
+      "secondary_color_dark": "#FF6E00",
+      "png_size": [
+        1200,
+        1200
+      ],
+      "source": "redrawn",
+      "note": "معاد رسمه من أيقونة التطبيق، داخل نفس إطار الإنماء، والحروف بيضاء والنقطة برتقالية. في الدارك الإطار أبيض والحروف مفرغة"
     },
     {
       "id": "mobily-pay",
