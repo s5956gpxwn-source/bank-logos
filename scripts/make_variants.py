@@ -15,7 +15,10 @@ NEUTRAL rules (one white, for dark backgrounds only; can be tinted as a template
   - Every color becomes NEUTRAL. Parts in the secondary color (closest to `secondary_color`)
     get SECONDARY_OPACITY so two-color logos keep their inner separation.
   - White parts become transparent (they are knockouts). Gradients become flat.
-  - scripts/neutral-overrides.json sets opacities per color: {"<id>": {"#HEX": 0.45}}.
+  - scripts/neutral-overrides.json sets opacities per color: {"<id>": {"#HEX": 0.45}}, plus
+    optional "_primary" / "_secondary" (the two default opacities, 1.0 / 0.45) and
+    "_stops": true (apply the opacity rule to gradient stops instead of flattening them to
+    full white; used by shaded logos such as saib).
 
 Shapes with no fill (SVG default = black) get an inherited fill on the root <svg>.
 """
@@ -137,14 +140,16 @@ def make_dark(svg, item, ov):
 
 def make_neutral(svg, item, ov):
     primary, secondary = item['color'], item.get('secondary_color')
+    p_op = float(ov.get('_primary', 1.0))
+    s_op = float(ov.get('_secondary', SECONDARY_OPACITY))
 
     def opacity(c):
         c = norm(c)
         if c in ov:
             return float(ov[c])
         if secondary and dist(c, secondary) < dist(c, primary):
-            return SECONDARY_OPACITY
-        return 1.0
+            return s_op
+        return p_op
 
     def attr(m):                       # fill="#hex"  /  stroke="#hex"
         prop, c = m.group(1), norm(m.group(2))
@@ -162,6 +167,11 @@ def make_neutral(svg, item, ov):
 
     out = re.sub(r'\b(fill|stroke)="' + H + '"', attr, svg)
     out = re.sub(r'\b(fill|stroke)\s*:\s*' + H, css, out)
+    if ov.get('_stops'):                # shaded logos: keep each face's opacity on its gradient
+        def stop(m):
+            a = opacity(m.group(1))
+            return f'stop-color="{NEUTRAL}"' + (f' stop-opacity="{a:g}"' if a < 1 else '')
+        out = re.sub(r'\bstop-color="' + H + '"', stop, out)
     out = HEX.sub(NEUTRAL, out)        # gradient stops and anything left: flat neutral
     return add_root_fill(out, NEUTRAL)
 
@@ -183,7 +193,7 @@ def main():
         svg = open(f'light/svg/{iid}.svg', encoding='utf-8').read()
         dov = {norm(k): (v.upper() if v.lower() in ('lighten', 'none') else norm(v))
                for k, v in dark_ov.get(iid, {}).items()}
-        nov = {norm(k): v for k, v in neutral_ov.get(iid, {}).items()}
+        nov = {(norm(k) if k.startswith('#') else k): v for k, v in neutral_ov.get(iid, {}).items()}
         dark, changed = make_dark(svg, item, dov)
         open(f'dark/svg/{iid}.svg', 'w', encoding='utf-8').write(dark)
         open(f'neutral/svg/{iid}.svg', 'w', encoding='utf-8').write(make_neutral(svg, item, nov))

@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "updated": "2026-12-07",
+  "version": 5,
+  "updated": "2026-12-08",
   "count": 26,
   "paths": {
     "light_png": "light/png/{id}.png",
@@ -77,16 +77,16 @@
     {
       "id": "saib",
       "name": "السعودي للاستثمار",
-      "color": "#FFE300",
-      "color_dark": "#FFE300",
-      "secondary_color": "#000000",
-      "secondary_color_dark": "#FFFFFF",
+      "color": "#B89652",
+      "color_dark": "#B89652",
+      "secondary_color": "#F1D794",
+      "secondary_color_dark": "#F1D794",
       "png_size": [
-        1088,
+        1013,
         1200
       ],
-      "source": "svg",
-      "note": "الرمز أكثره أسود، والأصفر هو اللون المميز"
+      "source": "redrawn",
+      "note": "الشعار الجديد بالذهبي: أعيد رسمه كأشكال هندسية دقيقة (خطوط 45° ودائرة) مع تدرجات مطابقة للأصل. اللون الأساسي للوجه الغامق والثانوي للوجه الفاتح"
     },
     {
       "id": "sab",
