@@ -10,5 +10,10 @@
   },
   "loop": {
     "#483371": "#FFFFFF"
+  },
+  "saib": {
+    "_file": "manual/saib-white.svg",
+    "_color_dark": "#FFFFFF",
+    "_secondary_color_dark": "#5C2B07"
   }
 }

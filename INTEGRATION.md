@@ -9,13 +9,13 @@ the iOS 17 SDK in both Swift 5 and Swift 6 mode.
 
 | Repo | Manifest | Content |
 | --- | --- | --- |
-| [`s5956gpxwn-source/bank-logos`](https://github.com/s5956gpxwn-source/bank-logos) | `banks.json` | 26 banks and wallets (live, latest tag `v5`) |
+| [`s5956gpxwn-source/bank-logos`](https://github.com/s5956gpxwn-source/bank-logos) | `banks.json` | 26 banks and wallets (live, latest tag `v6`) |
 | `s5956gpxwn-source/store-logos` | `stores.json` | stores (same layout, not created yet) |
 
 Live URLs, for example:
 
 - Manifest: `https://cdn.jsdelivr.net/gh/s5956gpxwn-source/bank-logos@main/banks.json`
-- Image: `https://cdn.jsdelivr.net/gh/s5956gpxwn-source/bank-logos@v5/dark/png/alrajhi.png`
+- Image: `https://cdn.jsdelivr.net/gh/s5956gpxwn-source/bank-logos@v6/dark/png/alrajhi.png`
 
 Both repos use the same layout, so the same code serves both:
 
@@ -148,8 +148,13 @@ Dark and neutral variants are generated, not drawn by hand. On a Mac, run
   - White parts become knockouts, and gradients become flat.
   - Exceptions live in `scripts/neutral-overrides.json`. Besides per-color opacities it accepts
     `_primary` / `_secondary` (the two default opacities) and `_stops: true` (apply opacity to
-    gradient stops). The shaded SAIB mark uses these, so its light face stays solid white and
-    its darker faces stay translucent.
+    gradient stops), for shaded marks.
+- Hand-made variants: `{"<id>": {"_file": "manual/<name>.svg"}}` in either overrides file uses that
+  file (relative to `scripts/`) instead of generating the variant. In `dark-overrides.json`,
+  `_color_dark` / `_secondary_color_dark` set the manifest's dark colors. SAIB uses this:
+  its dark and neutral variants are `scripts/manual/saib-white.svg`, the bank's own flat white
+  mark (same faces as the gold mark, separated by a 5.42-unit gap, with the hole radius
+  enlarged by half the gap), so `color_dark` is `#FFFFFF`.
 
 The script writes `dark/` and `neutral/` (PNGs are rendered by `scripts/svg2png.swift` through
 AppKit) and stores `color_dark` and `neutral_color` in the manifest. For the stores repo, copy `scripts/` and keep the same

@@ -21,6 +21,11 @@ NEUTRAL rules (one white, for dark backgrounds only; can be tinted as a template
     full white; used by shaded logos such as saib).
 
 Shapes with no fill (SVG default = black) get an inherited fill on the root <svg>.
+
+HAND-MADE variants: in either overrides file, {"<id>": {"_file": "manual/<name>.svg"}} uses that
+file (path relative to scripts/) as the variant instead of generating it. In dark-overrides.json,
+"_color_dark" / "_secondary_color_dark" then set the manifest's dark colors. saib uses this for the
+bank's own flat white mark.
 """
 import json, math, os, re, sys
 
@@ -191,12 +196,21 @@ def main():
     for item in manifest['items']:
         iid = item['id']
         svg = open(f'light/svg/{iid}.svg', encoding='utf-8').read()
+        raw_dov = dark_ov.get(iid, {})
         dov = {norm(k): (v.upper() if v.lower() in ('lighten', 'none') else norm(v))
-               for k, v in dark_ov.get(iid, {}).items()}
+               for k, v in raw_dov.items() if k.startswith('#')}
         nov = {(norm(k) if k.startswith('#') else k): v for k, v in neutral_ov.get(iid, {}).items()}
         dark, changed = make_dark(svg, item, dov)
+        if '_file' in raw_dov:                          # hand-made dark variant
+            dark = open(os.path.join(here, raw_dov['_file']), encoding='utf-8').read()
+            changed = {'dark': raw_dov['_file']}
+            for key in ('color_dark', 'secondary_color_dark'):
+                if '_' + key in raw_dov:
+                    item[key] = norm(raw_dov['_' + key])
+        neutral = (open(os.path.join(here, nov['_file']), encoding='utf-8').read() if '_file' in nov
+                   else make_neutral(svg, item, nov))
         open(f'dark/svg/{iid}.svg', 'w', encoding='utf-8').write(dark)
-        open(f'neutral/svg/{iid}.svg', 'w', encoding='utf-8').write(make_neutral(svg, item, nov))
+        open(f'neutral/svg/{iid}.svg', 'w', encoding='utf-8').write(neutral)
         print(f'{iid:14}', ' '.join(f'{k}->{v}' for k, v in changed.items()) or '-')
 
     order = ['id', 'name', 'color', 'color_dark', 'secondary_color', 'secondary_color_dark']
